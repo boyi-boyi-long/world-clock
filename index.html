@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>世界時鐘 · World Clock</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Noto+Sans+TC:wght@300;400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="bg-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <header>
+    <div class="header-inner">
+      <div class="logo">🌍</div>
+      <div>
+        <h1>世界時鐘</h1>
+        <p class="subtitle">World Clock</p>
+      </div>
+    </div>
+    <p class="local-time" id="local-time"></p>
+  </header>
+
+  <main class="grid" id="clock-grid">
+
+    <article class="card" data-tz="Asia/Taipei" data-utc="UTC+8">
+      <div class="card-header">
+        <span class="flag">🇹🇼</span>
+        <div class="city-names">
+          <span class="city-zh">台北</span>
+          <span class="city-en">Taipei</span>
+        </div>
+        <span class="badge">UTC+8</span>
+      </div>
+      <div class="clock-face">
+        <div class="time-row">
+          <span class="hh">--</span>
+          <span class="colon">:</span>
+          <span class="mm">--</span>
+          <span class="colon">:</span>
+          <span class="ss">--</span>
+          <span class="ampm"></span>
+        </div>
+      </div>
+      <div class="date-row"></div>
+    </article>
+
+    <article class="card" data-tz="Asia/Tokyo" data-utc="UTC+9">
+      <div class="card-header">
+        <span class="flag">🇯🇵</span>
+        <div class="city-names">
+          <span class="city-zh">東京</span>
+          <span class="city-en">Tokyo</span>
+        </div>
+        <span class="badge">UTC+9</span>
+      </div>
+      <div class="clock-face">
+        <div class="time-row">
+          <span class="hh">--</span>
+          <span class="colon">:</span>
+          <span class="mm">--</span>
+          <span class="colon">:</span>
+          <span class="ss">--</span>
+          <span class="ampm"></span>
+        </div>
+      </div>
+      <div class="date-row"></div>
+    </article>
+
+    <article class="card" data-tz="America/New_York" data-utc="UTC−5/4">
+      <div class="card-header">
+        <span class="flag">🇺🇸</span>
+        <div class="city-names">
+          <span class="city-zh">紐約</span>
+          <span class="city-en">New York</span>
+        </div>
+        <span class="badge">UTC−5/4</span>
+      </div>
+      <div class="clock-face">
+        <div class="time-row">
+          <span class="hh">--</span>
+          <span class="colon">:</span>
+          <span class="mm">--</span>
+          <span class="colon">:</span>
+          <span class="ss">--</span>
+          <span class="ampm"></span>
+        </div>
+      </div>
+      <div class="date-row"></div>
+    </article>
+
+    <article class="card" data-tz="Europe/London" data-utc="UTC+0/1">
+      <div class="card-header">
+        <span class="flag">🇬🇧</span>
+        <div class="city-names">
+          <span class="city-zh">倫敦</span>
+          <span class="city-en">London</span>
+        </div>
+        <span class="badge">UTC+0/1</span>
+      </div>
+      <div class="clock-face">
+        <div class="time-row">
+          <span class="hh">--</span>
+          <span class="colon">:</span>
+          <span class="mm">--</span>
+          <span class="colon">:</span>
+          <span class="ss">--</span>
+          <span class="ampm"></span>
+        </div>
+      </div>
+      <div class="date-row"></div>
+    </article>
+
+    <article class="card" data-tz="Europe/Paris" data-utc="UTC+1/2">
+      <div class="card-header">
+        <span class="flag">🇫🇷</span>
+        <div class="city-names">
+          <span class="city-zh">巴黎</span>
+          <span class="city-en">Paris</span>
+        </div>
+        <span class="badge">UTC+1/2</span>
+      </div>
+      <div class="clock-face">
+        <div class="time-row">
+          <span class="hh">--</span>
+          <span class="colon">:</span>
+          <span class="mm">--</span>
+          <span class="colon">:</span>
+          <span class="ss">--</span>
+          <span class="ampm"></span>
+        </div>
+      </div>
+      <div class="date-row"></div>
+    </article>
+
+  </main>
+
+  <footer>
+    <p>每秒自動更新 · 時區資料使用瀏覽器原生 <code>Intl.DateTimeFormat</code> API</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
