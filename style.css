@@ -8,6 +8,26 @@
 }
 
 :root {
+  --bg: #f0f4ff;
+  --card-bg: rgba(255, 255, 255, 0.75);
+  --card-border: rgba(108, 143, 255, 0.2);
+  --card-hover: rgba(255, 255, 255, 0.95);
+  --text-primary: #1a1e3a;
+  --text-secondary: #505878;
+  --text-dim: #8892aa;
+  --accent-1: #4f6ef7;
+  --accent-2: #7c3aed;
+  --ss-color: #0d9488;
+  --badge-bg: rgba(79, 110, 247, 0.1);
+  --badge-border: rgba(79, 110, 247, 0.25);
+  --orb-opacity: 0.09;
+  --separator-color: rgba(0, 0, 0, 0.08);
+  --code-bg: rgba(0, 0, 0, 0.05);
+  --shadow-dark: rgba(0, 0, 0, 0.12);
+  --font-main: 'Inter', 'Noto Sans TC', sans-serif;
+}
+
+body.dark-mode {
   --bg: #0a0e1a;
   --card-bg: rgba(255, 255, 255, 0.05);
   --card-border: rgba(255, 255, 255, 0.1);
@@ -20,7 +40,10 @@
   --ss-color: #5eead4;
   --badge-bg: rgba(108, 143, 255, 0.15);
   --badge-border: rgba(108, 143, 255, 0.35);
-  --font-main: 'Inter', 'Noto Sans TC', sans-serif;
+  --orb-opacity: 0.18;
+  --separator-color: rgba(255, 255, 255, 0.07);
+  --code-bg: rgba(255, 255, 255, 0.07);
+  --shadow-dark: rgba(0, 0, 0, 0.4);
 }
 
 html {
@@ -35,6 +58,7 @@ body {
   min-height: 100vh;
   overflow-x: hidden;
   position: relative;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 /* ===========================
@@ -52,7 +76,7 @@ body {
   position: absolute;
   border-radius: 50%;
   filter: blur(80px);
-  opacity: 0.18;
+  opacity: var(--orb-opacity);
 }
 
 .orb-1 {
@@ -203,7 +227,7 @@ h1 {
   transform: translateY(-4px);
   background: var(--card-hover);
   border-color: rgba(108, 143, 255, 0.35);
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4), 0 0 30px rgba(108, 143, 255, 0.1);
+  box-shadow: 0 20px 60px var(--shadow-dark), 0 0 30px rgba(108, 143, 255, 0.1);
 }
 
 /* 卡片頂部：國旗 + 城市 + Badge */
@@ -315,7 +339,7 @@ h1 {
   color: var(--text-secondary);
   letter-spacing: 0.04em;
   padding-top: 0.8rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  border-top: 1px solid var(--separator-color);
 }
 
 /* ===========================
@@ -333,10 +357,44 @@ footer {
 
 footer code {
   font-size: 0.75rem;
-  background: rgba(255, 255, 255, 0.07);
+  background: var(--code-bg);
   padding: 0.1rem 0.4rem;
   border-radius: 4px;
   color: var(--ss-color);
+}
+
+/* ===========================
+   主題切換按鈕
+=========================== */
+#theme-toggle {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 100;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  border: 1px solid var(--card-border);
+  background: var(--card-bg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  cursor: pointer;
+  font-size: 1.25rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.3s ease, border-color 0.3s ease, transform 0.2s ease;
+}
+
+#theme-toggle:hover {
+  transform: scale(1.1);
+  border-color: var(--accent-1);
+}
+
+#theme-toggle:focus-visible {
+  outline: 2px solid var(--accent-1);
+  outline-offset: 3px;
 }
 
 /* ===========================

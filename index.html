@@ -10,6 +10,18 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem('theme');
+    if (t === 'dark' || (t === null && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.body.classList.add('dark-mode');
+    }
+  } catch (e) {}
+})();
+</script>
+
+  <button id="theme-toggle" aria-label="切換深色/淺色模式">🌙</button>
 
   <div class="bg-orbs">
     <div class="orb orb-1"></div>

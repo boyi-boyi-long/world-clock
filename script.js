@@ -145,8 +145,37 @@ function updateAllClocks() {
   updateLocalTime(now);
 }
 
+// ─── 主題切換 ─────────────────────────────────────────
+function initTheme() {
+  let saved;
+  try { saved = localStorage.getItem('theme'); } catch (e) { saved = null; }
+
+  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const isDark = saved === 'dark' || (saved === null && prefersDark);
+
+  if (isDark) document.body.classList.add('dark-mode');
+  updateToggleIcon();
+}
+
+function toggleTheme() {
+  const isDark = document.body.classList.toggle('dark-mode');
+  try { localStorage.setItem('theme', isDark ? 'dark' : 'light'); } catch (e) {}
+  updateToggleIcon();
+}
+
+function updateToggleIcon() {
+  const btn = document.getElementById('theme-toggle');
+  if (!btn) return;
+  const isDark = document.body.classList.contains('dark-mode');
+  btn.textContent = isDark ? '☀️' : '🌙';
+  btn.setAttribute('aria-label', isDark ? '切換為淺色模式' : '切換為深色模式');
+}
+
 // ─── 啟動 ─────────────────────────────────────────────
 document.addEventListener('DOMContentLoaded', () => {
+  initTheme();
+  document.getElementById('theme-toggle').addEventListener('click', toggleTheme);
+
   cacheNodes();
   updateAllClocks();           // 立即執行一次，避免空白閃爍
   setInterval(updateAllClocks, 1000);  // 每秒更新
